@@ -1,7 +1,7 @@
-ARG BUILD_FROM
+ARG BUILD_FROM=ghcr.io/home-assistant/aarch64-base:3.20
 FROM $BUILD_FROM
-RUN apk add --no-cache python3 py3-pip py3-requests py3-cryptography curl \
- && pip3 install --no-cache-dir --break-system-packages tinytuya
+# light: Python and requests only (Home Assistant does the switching), nothing compiled on the Pi
+RUN apk add --no-cache python3 py3-requests curl
 COPY run.sh /run.sh
 RUN chmod a+x /run.sh
 CMD [ "/run.sh" ]
