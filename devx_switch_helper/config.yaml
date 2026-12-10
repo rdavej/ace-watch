@@ -1,0 +1,19 @@
+name: DevX switch helper
+version: "1.0.0"
+slug: devx_switch_helper
+description: Connects the Amber Gym console to the Smart Life switches through this Home Assistant, so the office PC can stay off.
+url: https://app.poweredbydevx.com/gym-console
+arch:
+  - aarch64
+  - amd64
+  - armv7
+init: false
+startup: application
+boot: auto
+homeassistant_api: true
+options:
+  name: Home Assistant Pi
+  pair_again: false
+schema:
+  name: str
+  pair_again: bool
